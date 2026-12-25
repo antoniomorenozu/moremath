@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZDQEWTQK7V"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-ZDQEWTQK7V');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoreMath - Divulgación Matemática</title>
+    <!-- Tailwind CSS para diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Animación suave para el fondo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de cristal para las tarjetas */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Ocultar secciones por defecto para la navegación SPA */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Fondo Animado de Partículas (Canvas) */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Fondo Matemático Generado por JS -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Barra de Navegación -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="showSection('inicio')">
+                    <i data-lucide="sigma" class="h-8 w-8 text-blue-500 mr-2"></i>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                        MoreMath
+                    </span>
+                </div>
+
+                <!-- Menú Escritorio -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showSection('inicio')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors text-white">Inicio</button>
+                        <button onclick="showSection('trabajos')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors text-gray-300">Trabajos</button>
+                        <button onclick="showSection('proyecto')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:text-blue-400 transition-colors text-gray-300">Nosotros</button>
+                        <button onclick="showSection('donaciones')" class="nav-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors ml-4">Donar</button>
+                    </div>
+                </div>
+
+                <!-- Botón Móvil -->
+                <div class="-mr-2 flex md:hidden">
+                    <button onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Oculto por defecto) -->
+        <div class="md:hidden hidden bg-slate-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="showSection('inicio'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-gray-700">Inicio</button>
+                <button onclick="showSection('trabajos'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">Trabajos</button>
+                <button onclick="showSection('proyecto'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700">Nosotros</button>
+                <button onclick="showSection('donaciones'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-blue-400 hover:bg-gray-700">Donar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full relative z-10">
+
+        <!-- SECCIÓN: INICIO -->
+        <div id="inicio" class="section-content active">
+            <div class="text-center py-20">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+                    <span class="block">Difusión Matemática</span>
+                    <span class="block text-blue-500">Alternativa</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400">
+                    "Un espacio sostenible para la investigación matemática independiente y la difusión de trabajos que simplifican la comprensión de la lógica y las ciencias."
+                </p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <button onclick="showSection('trabajos')" class="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:py-4 md:text-lg md:px-10 transition shadow-lg shadow-blue-500/30">
+                        Ver Investigaciones
+                    </button>
+                    <button onclick="showSection('proyecto')" class="px-8 py-3 border border-gray-500 text-base font-medium rounded-md text-gray-300 hover:bg-slate-800 md:py-4 md:text-lg md:px-10 transition">
+                        Conoce MoreMath
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estadísticas rápidas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <i data-lucide="file-text" class="h-10 w-10 text-emerald-400 mx-auto mb-4"></i>
+                    <h3 class="text-lg font-medium text-white">4 Publicaciones</h3>
+                    <p class="text-gray-400">Cuatro artículos publicados y dos en construcción.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <i data-lucide="download" class="h-10 w-10 text-blue-400 mx-auto mb-4"></i>
+                    <h3 class="text-lg font-medium text-white">Acceso Abierto</h3>
+                    <p class="text-gray-400">Descarga gratuita de papers en PDF.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl text-center">
+                    <i data-lucide="users" class="h-10 w-10 text-purple-400 mx-auto mb-4"></i>
+                    <h3 class="text-lg font-medium text-white">Comunidad</h3>
+                    <p class="text-gray-400">Científicos colaborando globalmente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: TRABAJOS (CURSOS) -->
+        <div id="trabajos" class="section-content">
+            <h2 class="text-3xl font-bold mb-8 border-b border-gray-700 pb-4">Investigaciones Destacadas</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+
+                <!-- Trabajo 1 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-blue-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                Números primos
+                            </span>
+                            <i data-lucide="sigma-square" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition">Periodicidad en primos - Gemelos</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Se presenta una función progresiva para la generación de los números primos y una demostración por confirmar de los primos gemelos.
+                        </p>
+
+                        <!-- Simulación de PHP Download/Upload AntonioMorenoZ-->
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                            <a href="Primos-periodicidad-gemelos.pdf" download="Primos-periodicidad-gemelos.pdf" class="flex items-center text-sm text-blue-400 hover:text-blue-300">
+                                <i data-lucide="download" class="w-4 h-4 mr-1"></i> Descargar PDF
+                            </a>
+                            <!-- Input para subir archivos (Backend PHP requerido) -->
+                            <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span class="upload-text">Subir Anexo</span>
+                                <input type="file" class="hidden" onchange="alert('En un servidor real con PHP, este archivo se procesaría y guardaría en la base de datos.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajo 2 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-purple-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                                Lógica proposicional
+                            </span>
+                            <i data-lucide="atom" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition">Álgebra diagramática para la lógica de proposiciones</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Cambia los operadores lógicos por símbolos visuales que permiten comprender, relacionar y operar la lógica de forma sencilla y diferente.
+                        </p>
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                              <a href="LogicaProposicional.pdf" download="LogicaProposicional.pdf" class="flex items-center text-sm text-blue-400 hover:text-blue-300">
+                                  <i data-lucide="download" class="w-4 h-4 mr-1"></i> Descargar PDF
+                              </a>
+                            <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span>Subir Anexo</span>
+                                <input type="file" class="hidden" onchange="alert('Funcionalidad PHP requerida para subir archivo.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajo 3 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-emerald-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-emerald-100 text-emerald-800">
+                                Triángulos Pitagóricos
+                            </span>
+                            <i data-lucide="bar-chart-2" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">Nueva fórmula general de las ternas pitagóricas</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            La descomposición de los catetos y la hipotenusa en tres números menores (incéntricos), crea la fórmula que genera todos los triángulos Pitagóricos.
+                        </p>
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                            <a href="TernasPitagoricas.pdf" download="TernasPitagoricas.pdf" class="flex items-center text-sm text-blue-400 hover:text-blue-300">
+                                <i data-lucide="download" class="w-4 h-4 mr-1"></i> Descargar PDF
+                            </a>
+                             <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span>Subir Anexo</span>
+                                <input type="file" class="hidden" onchange="alert('Funcionalidad PHP requerida para subir archivo.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajo 4 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-orange-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
+                                Tabla de los elementos químicos
+                            </span>
+                            <i data-lucide="hexagon" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition">Tabla de los elementos por su nivel electrónico</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Presentación de la tabla periodica de los elementos químicos por su nivel electrónico, cuya similitud con la tabla de Mendeléyev demuestra el por qué esta distribución se debe tener en cuenta.
+                        </p>
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                            <a href="TablaElementos.pdf" download="TablaElementos.pdf" class="flex items-center text-sm text-blue-400 hover:text-blue-300">
+                                <i data-lucide="download" class="w-4 h-4 mr-1"></i> Descargar PDF
+                            </a>
+                             <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span>Subir Anexo</span>
+                                <input type="file" class="hidden" onchange="alert('Funcionalidad PHP requerida para subir archivo.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajo 5 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-orange-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
+                                Teoría de grafos
+                            </span>
+                            <i data-lucide="hexagon" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition">Teorema de los 4 colores - Rutas cíclicas</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                            Este trabajo se aproxima a una demostración del problema de colorear un mapa con solo 4 colores sin el uso de computadoras, en su desarrollo se resalta el uso de rutas cíclicas que desarrollan nuevas oportunidades en redes.
+                        </p>
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                            <button onclick="downloadFile('paper4.pdf')" class="flex items-center text-sm text-orange-400 hover:text-orange-300">
+                                <i data-lucide="download" class="w-4 h-4 mr-1"></i> Proximamente: Feb2026
+                            </button>
+                             <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span>Próxima divulgación</span>
+                                <input type="file" class="hidden" onchange="alert('Funcionalidad PHP requerida para subir archivo.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajo 6 -->
+                <div class="glass-panel rounded-xl overflow-hidden hover:border-orange-500 transition duration-300 group">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
+                                Geometría
+                            </span>
+                            <i data-lucide="hexagon" class="text-gray-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition">Raíces y Ramas de la Geometría</h3>
+                        <p class="text-gray-400 mb-4 text-sm">
+                             Esta presentación de los principales teoremas de geometría en forma de árbol, muestra la conexión de axiomas fundamentales con teoremas básicos mediante un esquema arbóreo que demuestra la arquitectura deductiva y visual de la geometría.
+                        </p>
+                        <div class="border-t border-gray-700 pt-4 flex items-center justify-between">
+                            <button onclick="downloadFile('paper4.pdf')" class="flex items-center text-sm text-orange-400 hover:text-orange-300">
+                                <i data-lucide="download" class="w-4 h-4 mr-1"></i> Proximamente: Mar2026
+                            </button>
+                            <!--label class="cursor-pointer text-sm text-gray-400 hover:text-white flex items-center">
+                                <i data-lucide="upload" class="w-4 h-4 mr-1"></i>
+                                <span>Próxima divulgación</span>
+                                <input type="file" class="hidden" onchange="alert('Funcionalidad PHP requerida para subir archivo.')">
+                            </label-->
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PROYECTO -->
+        <div id="proyecto" class="section-content">
+
+            <h2 class="text-3xl font-bold mb-4 border-b border-gray-700 pb-4">Nuestra Historia</h2>
+            <div class="">
+                Mi padre, Flavio Moreno Coronel, comenzó a publicar sobre Lógica Diagramática en 1942, con el objetivo de difundirla en la comunidad educativa mediante diversos medios escritos, presentaciones y otros recursos. A pesar de su importante valor didáctico para la comprensión de la materia, este y otros de sus trabajos no han alcanzado la difusión que merece.
+                A siete años de su fallecimiento, aún perseveramos en este intento de difundir los trabajos de muchos años de investigación personal, la cual consideramos de gran valor en matemática, lógica, circuitos, etc.
+                Nuestra meta es también, dar una ventana de exposición a otros pequeños o grandes trabajos independientes, uniéndonos a otros investigadores que merecen ser reconocidos por esta labor.
+            </div>
+
+            <h2 class="text-3xl font-bold mt-8 mb-4 border-b border-gray-700 pb-4">Nuestra Meta</h2>
+            <div class="">
+                Ser un canal educativo sostenible dedicado a la difusión, ampliación y publicación de investigaciones matemáticas y afines desarrolladas de manera independiente, con especial énfasis en trabajos de alto valor académico y didáctico.
+            </div>
+
+
+            <h2 class="text-3xl font-bold mt-8 mb-4 border-b border-gray-700 pb-4">Nuestros Investigadores</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Perfil 1 -->
+                <div class="glass-panel rounded-xl p-6 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-24 h-24 bg-gray-600 rounded-full mx-auto mb-4 overflow-hidden border-2 border-blue-500 flex items-center justify-center">
+                        <span class="text-3xl">👨‍🔬</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Flavio Moreno C. (†)</h3>
+                    <p class="text-blue-400 text-sm mb-3">Investigador principal</p>
+                    <p class="text-gray-400 text-sm italic">"Los axiomas de la matemática no pueden ser demostrados, se definen, no son necesariamente claros, pero son el fundamento para el desarrollo de la matemática formal"</p>
+                    <!--div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div-->
+                </div>
+
+                <!-- Perfil 2 -->
+                <div class="glass-panel rounded-xl p-6 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-24 h-24 bg-gray-600 rounded-full mx-auto mb-4 overflow-hidden border-2 border-purple-500 flex items-center justify-center">
+                        <span class="text-3xl">👩‍🏫</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Antonio Moreno Z.</h3>
+                    <p class="text-purple-400 text-sm mb-3">Investigador Matemático</p>
+                    <p class="text-gray-400 text-sm italic">"Priorizo el rigor conceptual y el entendimiento de los fundamentos matemáticos por encima de la ejecución mecánica de algoritmos."</p>
+                    <div class="mt-4 flex justify-center space-x-3">
+                      <!--a href="mailto:tu-correo@ejemplo.com" class="text-gray-400 hover:text-white"> <i data-lucide="mail" class="w-5 h-5"></i> </a-->
+                        <!--a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a-->
+                    </div>
+                </div>
+
+                 <!-- Perfil 3 -->
+                 <div class="glass-panel rounded-xl p-6 text-center hover:-translate-y-2 transition duration-300">
+                    <div class="w-24 h-24 bg-gray-600 rounded-full mx-auto mb-4 overflow-hidden border-2 border-emerald-500 flex items-center justify-center">
+                        <span class="text-3xl">👨‍💻</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Publica con nosotros.</h3>
+                    <p class="text-emerald-400 text-sm mb-3">Difunde tus trabajos formales</p>
+                    <p class="text-gray-400 text-sm italic">"Si tu trabajo facilita la matemática o ciencias afines, brindamos esta web para su difusión. Nos agrada trabajar en colaboración y facilitar la comprensión de las matemáticas"</p>
+                    <!--div class="mt-4 flex justify-center space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    </div-->
+                </div>
+
+            </div> <!-- final de autores -->
+        </div>
+
+        <!-- SECCIÓN: DONACIONES -->
+        <div id="donaciones" class="section-content">
+            <div class="max-w-3xl mx-auto glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-16 -mt-4 w-64 h-64 bg-blue-600 rounded-full opacity-10 blur-3xl"></div>
+
+                <div class="text-center mb-4">
+                    <i data-lucide="heart" class="w-16 h-16 text-red-400 mx-auto mb-2 fill-current"></i>
+                    <h2 class="text-3xl font-bold mb-2">Apoya la Investigación Independiente</h2>
+                    <p class="text-gray-300 text-sm">
+                      Esta página está dedicada a la investigación y divulgación de resultados matemáticos independientes. Tu apoyo permite continuar publicando demostraciones, artículos y material educativo accesible.
+                    </p>
+                </div>
+
+                <form class="space-y-6" action="procesar.php" method="post">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Nombre completo</label>
+                        <input type="text" name="nombre" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500" placeholder="Juan Pérez">
+                      </div>
+                      <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Correo electrónico</label>
+                        <input type="email" name="email" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500" placeholder="juan@ejemplo.com">
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-sm font-medium text-gray-400 mb-2">Mensaje</label>
+                      <textarea name="mensaje" rows="4" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-blue-500" placeholder="Comenta tu experiencia o escríbenos"></textarea>
+                    </div>
+
+                    <div class="flex items-start space-x-2">
+                      <input type="checkbox" name="consentimiento" required class="mt-1">
+                      <p class="text-xs text-gray-400">
+                        Autorizo el tratamiento de mis datos personales con fines de contacto, registro de donaciones y gestión del proyecto. No se cederán a terceros.
+                      </p>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 rounded-lg shadow-lg transition">
+                      Proceder al Pago Seguro
+                    </button>
+
+                    <p class="text-xs text-center text-gray-500 mt-4">
+                      * Tras enviar el mensaje, serás redirigido a PayPal para completar la donación.
+                    </p>
+
+                    <div class="mt-6 flex justify-center space-x-8">
+                        <div class="flex flex-col items-center">
+                            <img src="img\yape.svg" alt="" class="w-10 h-10"> <!--img src="img\Plin.svg" alt="" class="w-10 h-10"-->
+                            <span class="mt-2 text-xs text-gray-400">+51 910 473 241</span>
+                        </div>
+                    </div>
+
+                  </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:justify-between md:items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-xl font-bold text-gray-100 flex items-center">
+                        <i data-lucide="sigma" class="h-6 w-6 mr-2 text-blue-500"></i> MoreMath
+                    </span>
+                    <p class="text-gray-500 text-sm mt-2">Difundiendo el conocimiento desde 2025. Este proyecto se sostiene gracias a donaciones voluntarias</p>
+                </div>
+
+                <!--div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <span class="sr-only">Facebook</span>
+                        <i data-lucide="facebook" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <span class="sr-only">Instagram</span>
+                        <i data-lucide="instagram" class="h-5 w-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <span class="sr-only">Twitter</span>
+                        <i data-lucide="twitter" class="h-5 w-5"></i>
+                    </a>
+                </div-->
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center md:text-left">
+                <p class="text-sm text-gray-500">
+                    &copy; 2025 MoreMath Todos los derechos reservados. Queda prohibida la reproducción total o parcial de este contenido en revistas, medios impresos o digitales sin autorización expresa. Para compartir, por favor utiliza enlaces directos a la fuente original."
+                    <span id="email" class="block md:inline mt-2 md:mt-0 md:ml-4"> </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Funcionalidad -->
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica de Navegación SPA (Simulación)
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Mostrar la seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Scroll suave al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Simulación de Descarga
+        function downloadFile(fileName) {
+            // Aquí iría una llamada PHP real: window.location.href = 'download.php?file=' + fileName;
+            alert(`Iniciando descarga simulada de: ${fileName}\n(En un servidor real, esto descargaría el archivo)`);
+        }
+
+        // --- ANIMACIÓN DE FONDO CON CANVAS ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(100, 149, 237, 0.3)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Dibujar líneas entre partículas cercanas
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(100, 149, 237, ${0.1 - distance/1500})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            initParticles();
+        });
+
+        /*const user = "contacto";
+        const domain = "moremath.org";
+        document.getElementById("email").innerHTML =
+          `Contacto: <a href="mailto:${user}@${domain}">${user}@${domain}</a>`;*/
+
+        resize();
+        initParticles();
+        animate();
+
+    </script>
+</body>
+</html>
